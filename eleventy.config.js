@@ -1,0 +1,16 @@
+module.exports = function(eleventyConfig) {
+    eleventyConfig.addPassthroughCopy("styles.css");
+    eleventyConfig.addPassthroughCopy("theme.js");
+    eleventyConfig.addPassthroughCopy("cat-facts.js");
+    eleventyConfig.addPassthroughCopy("form.js");
+    eleventyConfig.addPassthroughCopy("favicon.svg");
+    eleventyConfig.addPassthroughCopy("assets");
+
+    return {
+        dir: {
+            input: "src",
+            includes: "../_includes",
+            output: "_site"
+        }
+    };
+};

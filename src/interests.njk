@@ -1,33 +1,11 @@
+---
+layout: base.njk
+title: "Interests"
+heading: "My Interests"
+subtitle: "My hobbies and interests outside of academics."
+---
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Interests | Personal Portfolio</title>
-    <link rel="stylesheet" href="styles.css">
-    <script src="theme.js" defer></script>
-</head>
-<body>
-    <header>
-        <h1>My Interests</h1>
-        <p>My hobbies and interests outside of academics.</p>
-    </header>
-
-    <nav aria-label="Main navigation">
-        <a href="index.html">Home</a>
-        <a href="about.html">About Me</a>
-        <a href="coursework.html">Coursework</a>
-        <a href="interests.html">Interests</a>
-        <a href="skills.html">Skills &amp; Goals</a>
-        <a href="contact.html">Contact</a>
-    <a href="form-no-js.html">Contact Form (No JS)</a>
-    <a href="form-with-js.html">Contact Form (JS)</a>
-        <a href="experiments.html">Experiments</a>
-    </nav>
-
-    <main>
-        <section>
+<section>
             <h2>My Hobbies</h2>
             <p>
                 Outside of school, I enjoy spending time
@@ -39,7 +17,7 @@
                 <li>Technology</li>
                 <li>Spending time with friends</li>
             </ul>
-            <img src="assets/hobby.jpg"
+            <img src="/assets/hobby.jpg"
      alt="A photograph representing one of my hobbies"
      width="300">
         </section>
@@ -72,8 +50,8 @@
 
 <picture>
     <source media="(max-width: 600px)"
-            srcset="assets/hobby-small.jpg">
-    <img src="assets/hobby.jpg"
+            srcset="/assets/hobby-small.jpg">
+    <img src="/assets/hobby.jpg"
          alt="An image representing one of my personal interests"
          width="300">
 </picture>
@@ -95,11 +73,3 @@
         allowfullscreen>
     </iframe>
 </section>
-
-    </main>
-
-    <footer>
-        <p>Personal Portfolio | UCSD Student</p>
-    </footer>
-</body>
-</html>

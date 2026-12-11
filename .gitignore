@@ -1,2 +1,5 @@
 ssg-exercise/node_modules/
 ssg-exercise/_site/
+node_modules/
+_site/
+.DS_Store
