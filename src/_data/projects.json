@@ -1,0 +1,29 @@
+[
+    {
+        "title": "Personal Portfolio",
+        "slug": "personal-portfolio",
+        "summary": "A responsive personal portfolio developed throughout CSE 134B.",
+        "description": "This project demonstrates my experience with semantic HTML, responsive CSS, JavaScript, Web Components and static site generation using Eleventy.",
+        "technologies": "HTML, CSS, JavaScript, Eleventy",
+        "topic": "web",
+        "github": "https://github.com/p-eluri/cse134b-hw6"
+    },
+    {
+        "title": "Lemon Clicker",
+        "slug": "lemon-clicker",
+        "summary": "An interactive game developed for CSE 110.",
+        "description": "I worked on implementing interactive game features, including screen transitions, score tracking, a timer and event handling.",
+        "technologies": "TypeScript, MVC, JavaScript",
+        "topic": "games",
+        "github": "https://github.com/p-eluri/cse110-lab4"
+    },
+    {
+        "title": "The Math Mountaineer",
+        "slug": "math-mountaineer",
+        "summary": "An educational mathematics game developed as a team project in CSE 110.",
+        "description": "I contributed to the game's progress-saving functionality using browser storage and implemented unit tests to verify saving, loading and error handling.",
+        "technologies": "TypeScript, Vitest, LocalStorage, GitHub",
+        "topic": "games",
+        "github": "https://github.com/ilovelogic/the-math-mountaineer-team-7"
+    }
+]

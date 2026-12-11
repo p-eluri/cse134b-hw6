@@ -1,0 +1,19 @@
+---
+layout: base.njk
+title: Projects
+heading: My Projects
+subtitle: Explore my software development experience.
+---
+
+<section>
+    <h2>Software Projects</h2>
+    <p>Explore projects I have worked on during my computer science studies.</p>
+
+    {% for project in projects %}
+    <article>
+        <h3><a href="/projects/{{ project.slug }}/">{{ project.title }}</a></h3>
+        <p>{{ project.summary }}</p>
+        <p><strong>Technologies:</strong> {{ project.technologies }}</p>
+    </article>
+    {% endfor %}
+</section>
