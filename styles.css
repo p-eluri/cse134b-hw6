@@ -396,3 +396,32 @@ cat-facts button {
     border-radius: 4px;
     cursor: pointer;
 }
+
+github-repo {
+    display: block;
+    background-color: var(--surface-color);
+    color: var(--text-color);
+    border: 1px solid var(--field-border-color);
+    border-radius: 8px;
+    padding: 1rem;
+    margin: 1rem 0;
+}
+
+github-repo button {
+    background-color: var(--primary-color);
+    color: var(--background-color);
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--field-border-color);
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+github-repo button:focus-visible,
+#toggle-repo-mode:focus-visible {
+    outline: 3px solid var(--link-color);
+    outline-offset: 3px;
+}
+
+github-repo:empty {
+    display: none;
+}

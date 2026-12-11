@@ -21,3 +21,34 @@ eleventyComputed:
     <p><a href="{{ project.github }}">View GitHub Repository</a></p>
     <p><a href="/projects/">Back to All Projects</a></p>
 </article>
+
+{% if project.slug == "personal-portfolio" %}
+<section>
+    <h2>Explore the Source Code</h2>
+
+    <p>
+        View current GitHub repository information to learn
+        about the project's technology and development activity.
+    </p>
+
+    <button type="button"
+            id="toggle-repo-mode"
+            aria-pressed="false"
+            hidden>
+        Hide Details
+    </button>
+
+    <github-repo repository="p-eluri/cse134b-hw6"></github-repo>
+
+    <noscript>
+        <p>
+            Live repository information requires JavaScript.
+            You can still read about this project and visit
+            its GitHub repository using the link above.
+        </p>
+    </noscript>
+</section>
+
+<script src="/github-repo.js" defer></script>
+<script src="/repo-preference.js" defer></script>
+{% endif %}
