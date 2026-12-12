@@ -1,160 +1,189 @@
 
-# CSE 134B Homework 5
+# CSE 134B - Homework 6: Portfolio Capstone
 
-## Project Information
-
-**GitHub Repository:**  
-https://github.com/p-eluri/cse134b-hw5
-
-**Deployed Website:**  
-https://cse134b-hw5-peluri.netlify.app/
-
-**Web Component Page:**  
-index.html
+**Name:** Pranav Sai Eluri
 
 ## Overview
 
-Homework 5 builds on my previous personal portfolio.
+This is my personal portfolio showcasing my computer science coursework, skills, interests, and software development projects at UCSD. The website is generated using Eleventy.
 
-This assignment adds a custom Web Component, live API
-integration, theme customization, localStorage preference
-persistence, and a separate static site generator exercise.
+## Build and Preview Instructions
 
-## Parts 1 and 2: Cat Facts Web Component
+Node.js version tested: v24.21.0
 
-The Cat Facts Web Component is located on the portfolio
-Home page.
+Install dependencies:
 
-Files:
-- index.html
-- cat-facts.js
-- styles.css
+```bash
+npm ci
+```
 
-The component uses a custom HTML element:
+Build the website:
 
-`<cat-facts></cat-facts>`
+```bash
+npm run build
+```
 
-A visitor can request interesting facts about cats without
-reloading the webpage.
+Preview the website locally:
 
-### Design Note
+```bash
+npm start
+```
 
-The visitor wants to discover interesting cat facts.
+The generated website is stored in the `_site` directory.
 
-When the visitor clicks "Next Fact":
+## Part 1 - Shared Layout Verification
 
-1. The button triggers a JavaScript event listener.
-2. The component calls its asynchronous loadFact() method.
-3. The status changes to "Loading cat fact..."
-4. JavaScript sends an HTTP GET request using fetch() to:
-   https://catfact.ninja/fact
-5. The response is checked for a successful HTTP status.
-6. The JSON response is parsed and the fact field is validated.
-7. The paragraph is updated using textContent.
-8. The status changes to "Cat fact loaded successfully."
+The shared layout is located in `_includes/base.njk`, and the shared footer is located in `_includes/footer.njk`.
 
-If the request fails, the component displays:
+I changed the footer text from "Built with Eleventy" to "Built with Eleventy | Student Portfolio" and rebuilt the website. I verified through the terminal that the updated footer appeared in all six generated portfolio pages.
 
-"Could not load a cat fact. Please try again."
+This demonstrates that I can update a shared section without manually editing each individual page.
 
-The previous fact remains visible, and the visitor can retry
-without refreshing the webpage.
+Deployed page links: TO BE ADDED
 
-The component also has a compact/expanded display mode,
-controlled by a button outside the custom element.
+## Part 2 - Generated Collection Verification
 
-## Part 3: Themes and localStorage
+The project collection is stored in `src/_data/projects.json`.
 
-The Cat Facts component uses CSS custom properties to match
-the portfolio's light and dark themes.
+The index is generated using `src/projects.njk`, and individual project pages are generated using `src/project-detail.njk`.
 
-The visitor can select compact or expanded mode using the
-Show Details / Hide Details button.
+I initially created two entries: Personal Portfolio and Lemon Clicker. After building the website, I added The Math Mountaineer by modifying only the JSON data file.
 
-The preference is stored using localStorage with the key:
+I rebuilt the website and verified that the collection index included the new project and that a new detail page was automatically generated. The number of generated pages increased from nine to ten.
 
-`hw5-cat-compact`
+Deployed collection links: TO BE ADDED
 
-When the page reloads, the saved preference is restored.
+## Portfolio Walkthrough
 
-Storage reads and writes use try/catch blocks so that the
-component remains functional when storage is unavailable.
+### Question 1 - Visitor Task and Design Decisions
 
-The portfolio also provides a noscript fallback message
-and maintains usable main content and navigation without
-JavaScript.
+My portfolio is intended for recruiters, potential employers, and other people interested in my computer science experience.
 
-## Part 4: Static Site Generator
+One task a recruiter might want to complete is reviewing my web development experience and checking the development activity of my portfolio.
 
-The static site generator exercise is located in:
+Starting from the homepage, the visitor clicks Projects, selects Personal Portfolio, scrolls down to Explore the Source Code, and clicks Load Repository Information.
 
-`ssg-exercise/`
+I placed the Web Component on the Personal Portfolio detail page because the GitHub information is directly relevant to that project. It allows visitors to see the repository's primary language, description, open issues and pull requests, and last pushed date without leaving my portfolio.
 
-It uses Eleventy (11ty).
+The visitor can also hide additional details if they prefer a simpler view.
 
-### Generated Pages
+The shared layout is defined in `_includes/base.njk`, while project content is stored in `src/_data/projects.json`. The individual project page is generated using `src/project-detail.njk`.
 
-- Home: `ssg-exercise/index.njk`
-- About Me: `ssg-exercise/about.njk`
+The Web Component is implemented in `github-repo.js`, and its surrounding preference control is implemented in `repo-preference.js`.
 
-Both pages retain their respective portfolio content and
-use the shared footer:
+At build time, Eleventy generates static HTML pages from the templates and project data. In the browser, JavaScript handles button clicks, fetches live information from GitHub, updates the DOM, and saves the display preference using localStorage.
 
-`ssg-exercise/_includes/footer.njk`
+### Question 2 - Testing and Failure Recovery
 
-Editing the footer in one place updates both pages after
-rebuilding.
+During local testing, I successfully loaded repository information from the GitHub API. The component displayed the repository name, primary language, additional details, and a success message.
 
-### Installation
+To simulate a failed request, I opened Chrome DevTools, disabled the cache, and selected Offline in the Network tab.
 
-From the repository root:
+The component displayed "Could not load repository information. Please try again." The button changed to Retry.
 
-    cd ssg-exercise
-    npm install
+After restoring the network connection, I clicked Retry. The repository information appeared again without reloading the webpage. The Network tab showed a successful HTTP 200 response.
 
-### Build
+In `github-repo.js`, the `loadRepository()` method checks `response.ok`, handles errors using try/catch, and updates the status message. The finally block enables the button again so the visitor can retry.
 
-    npx eleventy
+With JavaScript disabled, the project description, technologies, GitHub link, and navigation remained visible. The interactive controls disappeared, and a fallback message explained that live repository information requires JavaScript.
 
-### Preview
+The fallback is defined using the noscript element in `src/project-detail.njk`. The `github-repo:empty` CSS rule prevents an unnecessary empty component box from appearing.
 
-    npx eleventy --serve
+Deployed testing: TO BE COMPLETED
 
-Preview URLs:
+### Question 3A - Static Rendering
 
-- Home: http://localhost:8080/
-- About Me: http://localhost:8080/about/
+The Math Mountaineer detail page is generated at build time when I run `npm run build`.
 
-Additional instructions are available in:
+Eleventy reads the project information from `src/_data/projects.json` and uses `src/project-detail.njk` to generate the corresponding HTML page.
 
-`ssg-exercise/README.md`
+Before JavaScript runs, visitors can already read the project title, summary, description, and technologies. They can also use ordinary HTML navigation links.
 
-## Previous Homework Features
+The browser does not need to fetch the project information using JavaScript because Eleventy has already inserted it into the generated HTML.
 
-The portfolio also retains the contact forms developed
-in Homework 4:
+The generated file is `_site/projects/math-mountaineer/index.html`.
 
-- form-no-js.html
-- form-with-js.html
+### Question 4A - The API Is Frequently Unavailable
 
-The original Homework 4 deployment remains available at:
+If the GitHub API became frequently unavailable, I would allow visitors to see the most recently retrieved repository information instead of removing all information when a request fails.
 
-https://cse134b-hw4-peluri.netlify.app/
+I would modify `github-repo.js` to save the last successful API response in localStorage together with a timestamp.
 
-## Testing
+When a new request succeeds, the component would display the latest response and update the saved information. If the request fails, it would check whether previously saved information exists.
 
-The following behaviors were tested:
+If saved information exists, the component would display it with a message explaining that the information may be outdated and showing when it was last retrieved. If no saved information exists, it would display the existing error message and Retry button.
 
-- Web Component registration and DOM manipulation
-- Internal button interaction
-- Compact-mode attribute changes
-- Keyboard accessibility
-- Live API requests
-- Loading, success, and error feedback
-- Recovery from offline API failures without reloading
-- Light and dark themes
-- localStorage preference persistence
-- Simulated storage read and write failures
-- JavaScript-disabled fallback
-- Eleventy page generation
-- Shared footer updates across both generated pages
+I would also update `styles.css` to visually distinguish the outdated-data warning.
+
+The benefit is that visitors can still access useful information when the API is unavailable. The tradeoff is that the saved information may become outdated and that additional storage and error-handling logic increases code complexity.
+
+To verify the change, I would first load the component successfully, then disable the network and request the information again. I would check that the saved information appears with a clear timestamp and warning. I would also test with no saved data and verify that retrying after restoring the connection replaces the outdated information.
+
+### Question 5 - AI Code Review
+
+The AI identified the shared project detail template
+as a maintainability strength because it avoids
+duplicating HTML across project pages.
+
+The AI recommended replacing the hardcoded project
+slug condition in `src/project-detail.njk` with
+a data-driven condition and storing the repository
+name in `src/_data/projects.json`.
+
+I would adopt this recommendation because developers
+could enable the component for additional projects
+without modifying the shared template.
+
+The tradeoff is that additional data fields would
+need to be maintained and validated.
+
+Before implementing the change, I would rebuild the
+website, verify that all project pages still work,
+test the existing GitHub component, and enable it
+for another project to verify the correct repository
+information appears.
+
+![AI Code Review](screenshots/ai-review.png)
+
+## Extra Credit - Project Explorer
+
+The Project Explorer is a small single-page application
+that allows visitors to filter projects by category.
+
+The page is defined in `src/explorer.njk`, and the
+JavaScript implementation is in `explorer.js`.
+
+The form submit event handler uses
+`event.preventDefault()` to prevent a full page reload.
+
+The application sends a POST request using fetch()
+to the course endpoint:
+
+https://api.oq-134b.site/validate-inputs
+
+The Content-Type header is application/json.
+The submitted data is converted to JSON using
+JSON.stringify().
+
+An example request body is:
+
+{"inputs":{"topic":"games"}}
+
+The application checks response.ok and reads the JSON
+response. It uses the returned data.inputs.topic value
+to filter projects and display matching results.
+
+The application uses the History API and URL query
+parameters to support shareable result URLs and browser
+Back and Forward navigation.
+
+During local testing, I verified:
+
+- Search and result views work without a full page reload.
+- Result URLs work after refreshing and opening a new tab.
+- Back and Forward restore the expected view and category.
+- Categories without matching projects display a message.
+- Failed API requests display an error and a Retry button.
+- Retrying after restoring the network works.
+
+Deployed SPA link: TO BE ADDED
