@@ -35,11 +35,14 @@ The generated website is stored in the `_site` directory.
 
 The shared layout is located in `_includes/base.njk`, and the shared footer is located in `_includes/footer.njk`.
 
-I changed the footer text from "Built with Eleventy" to "Built with Eleventy | Student Portfolio" and rebuilt the website. I verified through the terminal that the updated footer appeared in all six generated portfolio pages.
+I changed the text in the footer from "Built with Eleventy" to "Built with Eleventy | Student Portfolio" and rebuilt the website. I made sure to use the terminal verify that the updated footer appeared in all six of the generated portfolio pages.
 
-This demonstrates that I can update a shared section without manually editing each individual page.
+This shows that I can update a shared section, not needing to manually change each page seperately.
 
-Deployed page links: TO BE ADDED
+Deployed pages:
+- https://cse134b-hw6-peluri.netlify.app/
+- https://cse134b-hw6-peluri.netlify.app/about/
+- https://cse134b-hw6-peluri.netlify.app/coursework/
 
 ## Part 2 - Generated Collection Verification
 
@@ -47,39 +50,43 @@ The project collection is stored in `src/_data/projects.json`.
 
 The index is generated using `src/projects.njk`, and individual project pages are generated using `src/project-detail.njk`.
 
-I initially created two entries: Personal Portfolio and Lemon Clicker. After building the website, I added The Math Mountaineer by modifying only the JSON data file.
+I first created two entries: Personal Portfolio and Lemon Clicker (this is from a CSE 110 lab). After building the website, I added The Math Mountaineer (CSE 110 project) by changing solely the JSON data file.
 
-I rebuilt the website and verified that the collection index included the new project and that a new detail page was automatically generated. The number of generated pages increased from nine to ten.
+I overhauled the website and checked that the collection index did also include the newly added project and that a new detail page generated, on its own, automatically. The number of generated pages, as such, increased by one, going from 9 to 10 pages. 
 
-Deployed collection links: TO BE ADDED
+Collection index:
+https://cse134b-hw6-peluri.netlify.app/projects/
+
+New detail page:
+https://cse134b-hw6-peluri.netlify.app/projects/math-mountaineer/
 
 ## Portfolio Walkthrough
 
 ### Question 1 - Visitor Task and Design Decisions
 
-My portfolio is intended for recruiters, potential employers, and other people interested in my computer science experience.
+My portfolio is for recruiters, potential employers, and anyone else who wants to see a glimpse into my computer science/programming skills and experience.
 
-One task a recruiter might want to complete is reviewing my web development experience and checking the development activity of my portfolio.
+Something a recruiter or hiring manager might want to do is review my web development experience and take.a look at my portfolio's the development activity.
 
 Starting from the homepage, the visitor clicks Projects, selects Personal Portfolio, scrolls down to Explore the Source Code, and clicks Load Repository Information.
 
-I placed the Web Component on the Personal Portfolio detail page because the GitHub information is directly relevant to that project. It allows visitors to see the repository's primary language, description, open issues and pull requests, and last pushed date without leaving my portfolio.
+I put the Web Component on the Personal Portfolio detail page since  GitHub information is directly relevant for that project. It allows visitors to see the repository's primary language, description, open issues and pull requests, and last pushed date without having to leave my portfolio.
 
-The visitor can also hide additional details if they prefer a simpler view.
+The visitor can also have the ability to hide additional details, if they would prefer a more simple view.
 
 The shared layout is defined in `_includes/base.njk`, while project content is stored in `src/_data/projects.json`. The individual project page is generated using `src/project-detail.njk`.
 
 The Web Component is implemented in `github-repo.js`, and its surrounding preference control is implemented in `repo-preference.js`.
 
-At build time, Eleventy generates static HTML pages from the templates and project data. In the browser, JavaScript handles button clicks, fetches live information from GitHub, updates the DOM, and saves the display preference using localStorage.
+Eleventy generates static HTML pages at the build time which are from the templates and project data. In the browser, JavaScript's role is it handles button clicks, fetches live information from GitHub, updates the DOM, and saves the display preference via localStorage.
 
 ### Question 2 - Testing and Failure Recovery
 
-During local testing, I successfully loaded repository information from the GitHub API. The component displayed the repository name, primary language, additional details, and a success message.
+For local testing, I loaded repository information from the GitHub API. The component showed the following: repository name, primary language, additional details, and a success message.
 
-To simulate a failed request, I opened Chrome DevTools, disabled the cache, and selected Offline in the Network tab.
+To simulate a request failure, I opened Chrome DevTools, disabled the cache, and selected Offline in the Network tab.
 
-The component displayed "Could not load repository information. Please try again." The button changed to Retry.
+The component said "Could not load repository information. Please try again." The button changed to Retry.
 
 After restoring the network connection, I clicked Retry. The repository information appeared again without reloading the webpage. The Network tab showed a successful HTTP 200 response.
 
@@ -89,7 +96,12 @@ With JavaScript disabled, the project description, technologies, GitHub link, an
 
 The fallback is defined using the noscript element in `src/project-detail.njk`. The `github-repo:empty` CSS rule prevents an unnecessary empty component box from appearing.
 
-Deployed testing: TO BE COMPLETED
+I repeated the API success, offline failure, retry,
+and JavaScript-disabled fallback tests on the deployed
+website and confirmed that they worked successfully.
+
+Component page:
+https://cse134b-hw6-peluri.netlify.app/projects/personal-portfolio/
 
 ### Question 3A - Static Rendering
 
@@ -99,13 +111,13 @@ Eleventy reads the project information from `src/_data/projects.json` and uses `
 
 Before JavaScript runs, visitors can already read the project title, summary, description, and technologies. They can also use ordinary HTML navigation links.
 
-The browser does not need to fetch the project information using JavaScript because Eleventy has already inserted it into the generated HTML.
+The browser does't need to fetch the project information using JavaScript because Eleventy has already inserted it into the generated HTML.
 
 The generated file is `_site/projects/math-mountaineer/index.html`.
 
 ### Question 4A - The API Is Frequently Unavailable
 
-If the GitHub API became frequently unavailable, I would allow visitors to see the most recently retrieved repository information instead of removing all information when a request fails.
+If the GitHub API became frequently unavailable, I'd let visitors  see the most recently retrieved repository information instead of removing all information when a request fails.
 
 I would modify `github-repo.js` to save the last successful API response in localStorage together with a timestamp.
 
@@ -121,7 +133,7 @@ To verify the change, I would first load the component successfully, then disabl
 
 ### Question 5 - AI Code Review
 
-The AI identified the shared project detail template
+The AI labeled the shared project detail template
 as a maintainability strength because it avoids
 duplicating HTML across project pages.
 
@@ -130,8 +142,8 @@ slug condition in `src/project-detail.njk` with
 a data-driven condition and storing the repository
 name in `src/_data/projects.json`.
 
-I would adopt this recommendation because developers
-could enable the component for additional projects
+I would act upon this suggestion because developers
+may enable the component for additional projects
 without modifying the shared template.
 
 The tradeoff is that additional data fields would
@@ -147,22 +159,22 @@ information appears.
 
 ## Extra Credit - Project Explorer
 
-The Project Explorer is a small single-page application
+The Project Explorer is a small SPA
 that allows visitors to filter projects by category.
 
 The page is defined in `src/explorer.njk`, and the
 JavaScript implementation is in `explorer.js`.
 
 The form submit event handler uses
-`event.preventDefault()` to prevent a full page reload.
+`event.preventDefault()` to prevent a full page from reloading.
 
-The application sends a POST request using fetch()
+The application sends a POST request via fetch()
 to the course endpoint:
 
 https://api.oq-134b.site/validate-inputs
 
-The Content-Type header is application/json.
-The submitted data is converted to JSON using
+The Content-Type header: application/json.
+Submitted data is converted to JSON using
 JSON.stringify().
 
 An example request body is:
@@ -179,11 +191,17 @@ Back and Forward navigation.
 
 During local testing, I verified:
 
-- Search and result views work without a full page reload.
-- Result URLs work after refreshing and opening a new tab.
+- Search and result views work without a full page being reloaded.
+- Result URLs work even after refreshing and opening a new tab.
 - Back and Forward restore the expected view and category.
 - Categories without matching projects display a message.
 - Failed API requests display an error and a Retry button.
-- Retrying after restoring the network works.
+- Retrying works, right after restoring network.
 
-Deployed SPA link: TO BE ADDED
+Deployed SPA:
+https://cse134b-hw6-peluri.netlify.app/explorer/
+
+On the deployed site, I checked search results,
+refresh, shareable URLs, navigation,
+and  no-results state. The Network tab gave
+ HTTP 200 responses from validate-inputs, which demonstrate success.
