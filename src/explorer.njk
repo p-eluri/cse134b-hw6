@@ -1,0 +1,43 @@
+---
+layout: base.njk
+title: Project Explorer
+heading: Project Explorer
+subtitle: Find projects based on your interests.
+---
+
+<section id="search-view" hidden>
+    <h2>Find Projects</h2>
+
+    <form id="explorer-form">
+        <label for="topic">Choose a category:</label>
+
+        <select id="topic" name="topic">
+            <option value="all">All Projects</option>
+            <option value="web">Web Development</option>
+            <option value="games">Games</option>
+            <option value="systems">Systems Programming</option>
+        </select>
+
+        <button type="submit" id="search-button">
+            Find Projects
+        </button>
+    </form>
+</section>
+
+<p id="explorer-status" role="status"></p>
+
+<section id="result-view" hidden>
+    <h2 id="result-heading">Matching Projects</h2>
+    <div id="project-results"></div>
+    <button type="button" id="back-to-search">
+        Change Category
+    </button>
+</section>
+
+<noscript>
+    <p>The interactive explorer requires JavaScript.</p>
+</noscript>
+
+<p><a href="/projects/">Browse the complete project collection</a></p>
+
+<script src="/explorer.js" defer></script>
